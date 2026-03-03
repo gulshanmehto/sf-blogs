@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionForge AI — Smart Fashion Article Writer</title>
+    <meta name="description"
+        content="Generate premium fashion listicle articles with AI-powered writing, fashion-expert author styles, and image generation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background effects -->
+    <div class="bg-effects">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo" id="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 2L2 8v12l12 6 12-6V8L14 2z" stroke="url(#logoGrad)" stroke-width="2" fill="none" />
+                        <path d="M8 12h12M8 16h8" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+                                <stop stop-color="#818cf8" />
+                                <stop offset="1" stop-color="#c084fc" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">ArticleForge<span class="logo-ai">AI</span></span>
+            </div>
+            <nav class="header-nav">
+                <button class="nav-btn active" data-section="generator" id="nav-generator">Generator</button>
+                <button class="nav-btn" data-section="preview" id="nav-preview">Preview</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Generator Section -->
+        <section class="section section-generator active" id="section-generator">
+            <div class="container">
+                <div class="hero-title">
+                    <h1 id="main-heading">Craft <span class="gradient-text">Fashion Stories</span> with AI</h1>
+                    <p class="hero-subtitle">Powered by Google Gemini — Generate stunning fashion listicles with your
+                        chosen style voice</p>
+                </div>
+
+                <div class="form-grid">
+                    <!-- Left Column - Settings -->
+                    <div class="form-column">
+                        <!-- Topic -->
+                        <div class="card" id="topic-card">
+                            <div class="card-header">
+                                <div class="card-icon">📝</div>
+                                <h2 class="card-title">Article Topic</h2>
+                            </div>
+                            <div class="form-group">
+                                <label for="topic">What should the article be about?</label>
+                                <textarea id="topic" rows="3"
+                                    placeholder="e.g., Top productivity tools for remote teams in 2026"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="list-count">Number of List Items</label>
+                                <div class="range-wrapper">
+                                    <input type="range" id="list-count" min="3" max="35" value="7">
+                                    <span class="range-value" id="list-count-value">7</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reference URLs -->
+                        <div class="card" id="urls-card">
+                            <div class="card-header">
+                                <div class="card-icon">🔗</div>
+                                <h2 class="card-title">Reference URLs</h2>
+                                <span class="card-badge">Optional</span>
+                            </div>
+                            <p class="card-description">Add website URLs for the AI to reference while writing</p>
+                            <div class="urls-container" id="urls-container">
+                                <div class="url-input-row">
+                                    <input type="url" class="url-input" placeholder="https://example.com/article"
+                                        data-index="0">
+                                    <button class="url-remove-btn" title="Remove" style="visibility:hidden">×</button>
+                                </div>
+                            </div>
+                            <button class="add-url-btn" id="add-url-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Add Another URL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Author Selection -->
+                    <div class="form-column">
+                        <div class="card card-tall" id="author-card">
+                            <div class="card-header">
+                                <div class="card-icon">✍️</div>
+                                <h2 class="card-title">Choose Your Author</h2>
+                            </div>
+                            <p class="card-description">Select a writing style that matches your audience</p>
+                            <div class="author-grid" id="author-grid">
+                                <!-- Authors populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button class="generate-btn" id="generate-btn" disabled>
+                            <div class="generate-btn-content">
+                                <svg class="generate-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                                <span class="generate-text">Generate Article</span>
+                            </div>
+                            <div class="generate-btn-loading" style="display:none">
+                                <div class="spinner"></div>
+                                <span>Crafting your article...</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="section section-preview" id="section-preview">
+            <div class="container">
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" opacity="0.4">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                    </div>
+                    <h2>No Article Generated Yet</h2>
+                    <p>Head to the Generator tab to create your first article</p>
+                </div>
+
+                <!-- Article Preview -->
+                <div class="preview-wrapper" id="preview-wrapper" style="display:none">
+                    <div class="preview-toolbar" id="preview-toolbar">
+                        <div class="preview-meta">
+                            <span class="preview-author" id="preview-author"></span>
+                            <span class="preview-sep">•</span>
+                            <span class="preview-date" id="preview-date"></span>
+                        </div>
+                        <div class="preview-actions">
+                            <button class="action-btn" id="generate-images-btn"
+                                title="Generate images for each list item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <polyline points="21 15 16 10 5 21" />
+                                </svg>
+                                Generate Images
+                            </button>
+                            <button class="action-btn" id="copy-html-btn" title="Copy HTML for WordPress">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                                Copy HTML
+                            </button>
+                            <button class="action-btn" id="copy-text-btn" title="Copy plain text">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                                Copy Text
+                            </button>
+                        </div>
+                    </div>
+                    <div class="article-preview" id="article-preview">
+                        <!-- Article HTML injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
